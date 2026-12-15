@@ -10,5 +10,15 @@ module.exports = {
         HOST: "127.0.0.1",
       },
     },
+    {
+      // Roshni's CV: `npm run build:vps:roshni`, served under /roshni/cv.
+      name: "roshni-cv",
+      script: ".output-roshni/server/index.mjs",
+      env: {
+        NODE_ENV: "production",
+        PORT: 3002,
+        HOST: "127.0.0.1",
+      },
+    },
   ],
 };

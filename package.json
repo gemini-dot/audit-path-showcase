@@ -13,6 +13,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "build:vps": "DEPLOY_TARGET=vps vite build",
+    "build:vps:roshni": "DEPLOY_TARGET=vps CV_PROFILE=roshni vite build",
     "start:vps": "PORT=3000 HOST=127.0.0.1 node .output/server/index.mjs"
   },
   "overrides": {

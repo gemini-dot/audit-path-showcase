@@ -1,9 +1,13 @@
-import frenchCv from '@/assets/cv-gemini-chinasamy.pdf.asset.json';
-import englishCv from '@/assets/cv-gemini-chinasamy-en.pdf.asset.json';
 import type { Language } from '@/lib/cv-data';
+import { profiles, type ProfileId } from '@/lib/cv-profiles';
 
-export function getCvDownload(language: Language) {
-  return language === 'en'
-    ? { url: englishCv.url, filename: 'CV_Gemini_CHINASAMY_EN.pdf' }
-    : { url: frenchCv.url, filename: 'CV_Gemini_CHINASAMY.pdf' };
+export function getCvDownloads(profileId: ProfileId) {
+  return profiles[profileId].downloads;
+}
+
+export function getCvDownload(language: Language, profileId: ProfileId = 'gemini') {
+  const documents = getCvDownloads(profileId);
+  const document = documents.find(item => item.language === language) ?? documents[0];
+  if (!document) throw new Error(`No CV document for ${profileId}`);
+  return { url: document.url, filename: document.filename };
 }

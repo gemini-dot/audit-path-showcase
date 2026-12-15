@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import favicon from '@/assets/gemini-favicon.png.asset.json';
+import { defaultProfileId, profiles } from '@/lib/cv-profiles';
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -76,7 +77,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: ({ matches }) => {
+    const routeIds: string[] = matches.map(match => match.routeId);
+    const profile = profiles[routeIds.includes('/roshni') ? 'roshni' : defaultProfileId];
+    const icon = `${import.meta.env.BASE_URL}${profile.favicon}`;
+    return {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -89,11 +94,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.png`, type: "image/png" },
-      { rel: "apple-touch-icon", href: favicon.url },
+      { rel: "icon", href: icon, type: "image/png" },
+      { rel: "apple-touch-icon", href: profile.id === 'gemini' ? favicon.url : icon },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap" },
     ],
-  }),
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

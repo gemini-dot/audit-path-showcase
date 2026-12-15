@@ -7,11 +7,15 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 // DEPLOY_TARGET=vps builds a standalone Node.js server served under /gemini/cv (see `npm run build:vps`).
+// CV_PROFILE=roshni builds Roshni's site instead, under /roshni/cv, into its own output folder.
 const isVps = process.env["DEPLOY_TARGET"] === "vps";
+const isRoshni = process.env["CV_PROFILE"] === "roshni";
 
 export default defineConfig({
-  vite: isVps ? { base: "/gemini/cv/" } : {},
-  ...(isVps ? { nitro: { preset: "node-server" } } : {}),
+  vite: isVps ? { base: isRoshni ? "/roshni/cv/" : "/gemini/cv/" } : {},
+  ...(isVps
+    ? { nitro: { preset: "node-server", ...(isRoshni ? { output: { dir: ".output-roshni" } } : {}) } }
+    : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

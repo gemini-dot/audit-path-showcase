@@ -10,3 +10,5 @@
 - [x] Ajouter le téléphone avec appel direct et vérifier sur mobile.
 - [x] Remplacer l’icône du navigateur et supprimer les références visibles à Lovable.- [x] Préparer le déploiement VPS Node.js + PM2 sous /cv
 - [ ] Déployer sur le VPS (à faire par l'utilisateur, guide DEPLOY-VPS.md)
+- [x] Créer le CV de Roshni (couleurs prune, FR/EN, PDF, téléphone) sous /roshni/cv et activer son bouton sur la page d'accueil.
+- [ ] Mettre en ligne le CV de Roshni sur le VPS (à faire par l'utilisateur : `bash deploy/roshni-vps.sh`).
