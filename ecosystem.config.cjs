@@ -16,7 +16,7 @@ module.exports = {
       script: ".output-roshni/server/index.mjs",
       env: {
         NODE_ENV: "production",
-        PORT: 3002,
+        PORT: 3003,
         HOST: "127.0.0.1",
       },
     },

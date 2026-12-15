@@ -7,7 +7,7 @@ APP_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 NGINX_CONF="${NGINX_CONF:-/etc/nginx/sites-available/chinasamy.com}"
 LANDING_DIR="${LANDING_DIR:-/var/www/chinasamy}"
 ASSET_SOURCE="https://id-preview--7ae32406-05bd-4de4-ae40-9827d9101d39.lovable.app/__l5e/assets-v1"
-PORT=3002
+PORT=3003
 cd "$APP_DIR"
 
 echo "==> 1/5 Photos et PDF de Roshni"

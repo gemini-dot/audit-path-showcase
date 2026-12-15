@@ -121,7 +121,7 @@ Puis : `sudo certbot --nginx -d gemini.chinasamy.com && sudo systemctl reload ng
 ## CV de Roshni — https://www.chinasamy.com/roshni/cv
 
 Même dépôt, second site : `npm run build:vps:roshni` construit le CV de Roshni dans `.output-roshni`
-(adresse `/roshni/cv/`), lancé par PM2 sous le nom `roshni-cv` sur le port 3002.
+(adresse `/roshni/cv/`), lancé par PM2 sous le nom `roshni-cv` sur le port 3003.
 
 Une seule commande installe ou met à jour les deux CV, les photos de Roshni, le bloc Nginx
 `/roshni/cv` (avec sauvegarde et retour arrière automatique si Nginx refuse la configuration)
