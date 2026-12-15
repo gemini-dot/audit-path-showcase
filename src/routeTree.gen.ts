@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FamilyRouteImport } from './routes/family'
 import { Route as RoshniRouteImport } from './routes/roshni'
+import { Route as ApiPublicFamilyContactRouteImport } from './routes/api/public/family-contact'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,9 +20,19 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FamilyRoute = FamilyRouteImport.update({
+  id: '/family',
+  path: '/family',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoshniRoute = RoshniRouteImport.update({
   id: '/roshni',
   path: '/roshni',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicFamilyContactRoute = ApiPublicFamilyContactRouteImport.update({
+  id: '/api/public/family-contact',
+  path: '/api/public/family-contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LovableEmailTransactionalPreviewRoute =
@@ -32,31 +44,55 @@ const LovableEmailTransactionalPreviewRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/family': typeof FamilyRoute
   '/roshni': typeof RoshniRoute
+  '/api/public/family-contact': typeof ApiPublicFamilyContactRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/family': typeof FamilyRoute
   '/roshni': typeof RoshniRoute
+  '/api/public/family-contact': typeof ApiPublicFamilyContactRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/family': typeof FamilyRoute
   '/roshni': typeof RoshniRoute
+  '/api/public/family-contact': typeof ApiPublicFamilyContactRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/roshni' | '/lovable/email/transactional/preview'
+  fullPaths:
+    | '/'
+    | '/family'
+    | '/roshni'
+    | '/api/public/family-contact'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/roshni' | '/lovable/email/transactional/preview'
-  id: '__root__' | '/' | '/roshni' | '/lovable/email/transactional/preview'
+  to:
+    | '/'
+    | '/family'
+    | '/roshni'
+    | '/api/public/family-contact'
+    | '/lovable/email/transactional/preview'
+  id:
+    | '__root__'
+    | '/'
+    | '/family'
+    | '/roshni'
+    | '/api/public/family-contact'
+    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FamilyRoute: typeof FamilyRoute
   RoshniRoute: typeof RoshniRoute
+  ApiPublicFamilyContactRoute: typeof ApiPublicFamilyContactRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -69,11 +105,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/family': {
+      id: '/family'
+      path: '/family'
+      fullPath: '/family'
+      preLoaderRoute: typeof FamilyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/roshni': {
       id: '/roshni'
       path: '/roshni'
       fullPath: '/roshni'
       preLoaderRoute: typeof RoshniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/family-contact': {
+      id: '/api/public/family-contact'
+      path: '/api/public/family-contact'
+      fullPath: '/api/public/family-contact'
+      preLoaderRoute: typeof ApiPublicFamilyContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lovable/email/transactional/preview': {
@@ -88,7 +138,9 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FamilyRoute: FamilyRoute,
   RoshniRoute: RoshniRoute,
+  ApiPublicFamilyContactRoute: ApiPublicFamilyContactRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport

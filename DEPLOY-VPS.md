@@ -133,3 +133,25 @@ cd /var/www/gemini-cv && git pull && bash deploy/roshni-vps.sh
 
 Les photos et PDF sont servis par Nginx depuis `/var/www/gemini-cv/public/__l5e/` (et non plus par
 un relais externe comme indiqué à l'étape 4 d'origine).
+
+## Formulaire du portail familial
+
+Le portail reste une page statique sur le VPS. Son formulaire appelle le service de contact
+hébergé dans Lovable Cloud, à une adresse stable indépendante de l'ancien domaine du CV.
+Les tickets y sont privés, sans accès public en lecture. Aucune clé privée ne doit être
+copiée sur le VPS ni dans la page HTML.
+
+Ordre de mise en ligne :
+1. Publier la nouvelle version dans Lovable pour activer le service de contact.
+2. Attendre la validation du domaine d'envoi dans Plus → E-mails avant les essais de notification.
+3. Sur le VPS, mettre à jour uniquement le portail :
+
+```bash
+cd /var/www/gemini-cv && git pull && bash deploy/family-vps.sh
+```
+
+Cette commande ne touche ni à la racine, ni aux CV, ni à Nginx. Vérifier ensuite
+`https://www.chinasamy.com/family/#contact` avec un message d'essai. La confirmation distingue
+l'enregistrement du ticket et l'envoi de sa notification. Si l'e-mail échoue, le ticket reste
+dans Lovable Cloud (Plus → Base de données) ; il n'y a pas de renvoi automatique des notifications
+échouées. Les réponses depuis les messageries ne sont pas synchronisées avec les tickets.

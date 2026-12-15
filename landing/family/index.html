@@ -32,6 +32,21 @@ h2{font-size:.7rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase
 .links a:hover svg,.links a:focus-visible svg{stroke:var(--bg)}
 .links a:hover small,.links a:hover .go,.links a:focus-visible small,.links a:focus-visible .go{color:var(--bg)}
 .links a:hover .go{transform:translateX(4px)}
+.contact{padding:6rem 7vw;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:5rem;max-width:1440px;margin:auto}
+.contact h2{font-family:"Cormorant Garamond",serif;font-size:clamp(2.6rem,4vw,4rem);font-weight:300;letter-spacing:0;text-transform:none;color:var(--fg);margin:1rem 0}
+.contact p{color:var(--muted);line-height:1.8;font-size:.9rem;max-width:24rem}
+.contact form{display:grid;gap:1.4rem;min-width:0}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.contact label{display:grid;gap:.65rem;font-size:.75rem;letter-spacing:.08em;color:var(--gold)}
+.contact input,.contact select,.contact textarea{font:400 .9rem Inter,system-ui,sans-serif;color:var(--fg);background:#171310;border:1px solid var(--line);border-radius:0;width:100%;padding:1rem;min-width:0}
+.contact textarea{resize:vertical;min-height:150px;line-height:1.6}
+.contact :is(input,select,textarea,button):focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.contact button{justify-self:start;background:var(--gold);color:var(--bg);border:1px solid var(--gold);padding:1.1rem 1.7rem;font:500 .75rem Inter,system-ui,sans-serif;letter-spacing:.12em;cursor:pointer}
+.contact button:disabled{opacity:.6;cursor:wait}
+.contact .privacy{font-size:.75rem;max-width:none}
+.contact .status{color:var(--fg);font-size:.85rem;overflow-wrap:anywhere;max-width:none}
+.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:760px){.contact{grid-template-columns:1fr;padding:3.5rem 7vw;gap:2rem}.form-row{grid-template-columns:1fr}}
 footer{position:absolute;z-index:1;bottom:1.6rem;left:7vw;right:7vw;display:flex;justify-content:space-between;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
 @keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
@@ -61,8 +76,58 @@ footer{position:absolute;z-index:1;bottom:1.6rem;left:7vw;right:7vw;display:flex
    </a></li>
    <!-- Nouveau raccourci : copier le bloc <li>…</li> ci-dessus, puis changer l'adresse, l'icône et les deux textes. -->
   </ul>
+  <ul class="links" style="margin-top:.8rem"><li><a href="#contact"><span aria-hidden="true" style="color:var(--gold)">✉</span><span><strong>Nous contacter</strong><small>Écrire à Gemini, Roshni ou Hayden</small></span><span class="go" aria-hidden="true">↓</span></a></li></ul>
  </div>
  <footer><span>chinasamy.com / family</span><span>© 2026</span></footer>
 </main>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+ <div><span class="eyebrow">Un message, un lien</span><h2 id="contact-title">Nous contacter</h2><p>Une question, une nouvelle à partager ? Choisissez à qui vous souhaitez écrire. Nous vous répondrons depuis notre messagerie.</p></div>
+ <form id="family-contact">
+  <label for="recipient">Destinataire<select id="recipient" name="recipient" required><option value="gemini">Gemini</option><option value="roshni">Roshni</option><option value="hayden">Hayden</option></select></label>
+  <div class="form-row"><label for="sender-name">Votre nom<input id="sender-name" name="name" autocomplete="name" maxlength="100" required></label><label for="sender-email">Votre e-mail<input id="sender-email" name="email" type="email" autocomplete="email" maxlength="254" required></label></div>
+  <label for="subject">Objet<input id="subject" name="subject" maxlength="160" required></label>
+  <label for="message">Votre message<textarea id="message" name="message" maxlength="5000" required></textarea></label>
+  <div class="trap" aria-hidden="true"><label for="website">Ne pas remplir<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <p class="privacy">Votre nom, votre e-mail et votre message sont enregistrés de manière privée dans Lovable Cloud pour transmettre et conserver votre demande. N’indiquez pas de données sensibles.</p>
+  <button type="submit">Envoyer le message</button>
+  <p class="status" id="contact-status" role="status" aria-live="polite"></p>
+  <noscript><p>Activez JavaScript pour envoyer votre message.</p></noscript>
+ </form>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+ const form = document.getElementById('family-contact');
+ const status = document.getElementById('contact-status');
+ const button = form.querySelector('button');
+ const endpoint = ['localhost','127.0.0.1'].includes(location.hostname) || location.hostname.startsWith('id-preview--')
+  ? location.origin + '/api/public/family-contact'
+  : 'https://project--7ae32406-05bd-4de4-ae40-9827d9101d39.lovable.app/api/public/family-contact';
+ let token = ''; let issuedAt = 0;
+ async function challenge() {
+  const response = await fetch(endpoint, { credentials:'omit', cache:'no-store' });
+  const result = await response.json();
+  if (!response.ok || !result.token) throw new Error('Le service est momentanément indisponible. Votre message reste dans le formulaire.');
+  token = result.token; issuedAt = Date.now();
+ }
+ form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  const data = Object.fromEntries(new FormData(form));
+  for (const name of ['name','email','subject','message']) data[name] = String(data[name]).trim();
+  if (!data.name || !data.subject || !data.message || /[\r\n]/.test(data.name + data.subject)) { status.textContent = 'Vérifiez les champs du formulaire.'; return; }
+  button.disabled = true; button.textContent = 'Envoi en cours…'; status.textContent = '';
+  try {
+   if (!token || Date.now() - issuedAt > 540000) await challenge();
+   const response = await fetch(endpoint, { method:'POST', credentials:'omit', headers:{'Content-Type':'application/json'}, body:JSON.stringify({...data,token}) });
+   const result = await response.json();
+   if (!response.ok) { if (result.expired) token = ''; throw new Error(result.error || 'Envoi impossible. Réessayez.'); }
+   if (!result.reference) throw new Error('La confirmation n’a pas pu être reçue. Réessayez sans fermer cette page.');
+   status.textContent = 'Votre message est enregistré. Référence : ' + result.reference + (result.notification === 'sent' ? '. Le destinataire a été notifié par e-mail.' : '. La notification par e-mail n’est pas confirmée ; votre message est conservé.');
+   form.reset(); token = '';
+  } catch (error) { status.textContent = error instanceof Error ? error.message : 'Connexion interrompue. Votre message reste dans le formulaire.'; }
+  finally { button.disabled = false; button.textContent = 'Envoyer le message'; }
+ });
+});
+</script>
 </body>
 </html>

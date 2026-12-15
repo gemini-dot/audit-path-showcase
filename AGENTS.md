@@ -25,3 +25,5 @@
 - The domain-wide error page is `landing/404.html`: neutral, fully inline, absolute links only and no link to any CV or to `/family`, because Nginx serves it at any URL depth to any visitor; reversed-path redirects (`/cv/<person>` → `/<person>/cv/`) live in the Nginx block added by `deploy/404-vps.sh`.
 - App emails use the managed server-only template helper and fixed family-recipient registrations; keep /lovable/ callbacks outside app redirects and CSRF checks because their handlers authenticate independently.
 - Load unprefixed environment variables only into process.env, and pin/alias entities v4 for React Email SSR compatibility without exposing server secrets to client defines.
+- Family contact uses a signed, origin-bound public Cloud endpoint and private `family_tickets`; save before notifying, deduplicate by submission ID, and never expose ticket reads to visitors.
+- The standalone family document also serves the preview `/family`; its VPS form calls the stable published Cloud URL, so no server secrets or CV/Nginx rebuilds belong in family deployment.

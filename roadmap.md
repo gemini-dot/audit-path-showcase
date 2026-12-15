@@ -11,11 +11,13 @@
 - [x] Remplacer l’icône du navigateur et supprimer les références visibles à Lovable.- [x] Préparer le déploiement VPS Node.js + PM2 sous /cv
 - [ ] Déployer sur le VPS (à faire par l'utilisateur, guide DEPLOY-VPS.md)
 - [x] Créer le CV de Roshni (couleurs prune, FR/EN, PDF, téléphone) sous /roshni/cv et activer son bouton sur la page d'accueil.
-- [ ] Mettre en ligne le CV de Roshni sur le VPS (à faire par l'utilisateur : `bash deploy/roshni-vps.sh`).
+- [x] Mettre en ligne le CV de Roshni sur le VPS (confirmé par Gemini).
 - [x] Refaire le portrait de famille avec les vrais visages et créer le portail /family (raccourci messagerie).
-- [ ] Mettre en ligne le portail familial sur le VPS (à faire par l'utilisateur : `bash deploy/family-vps.sh`).
+- [x] Mettre en ligne le portail familial sur le VPS (confirmé par Gemini).
 - [x] Créer la page 404 neutre et les redirections /cv/gemini et /cv/roshni.
 - [ ] Mettre en ligne la page 404 sur le VPS (à faire par l'utilisateur : `bash deploy/404-vps.sh`).
 - [x] Préparer l’envoi d’e-mails depuis notify.chinasamy.com et les aperçus des notifications familiales.
 - [ ] Vérifier un envoi réel après validation DNS du domaine (en attente de vérification).
-- [ ] Relier le formulaire familial aux tickets et aux notifications avec réponse depuis la messagerie (formulaire non encore intégré).
+- [x] Ajouter le formulaire familial et son service de tickets privés, avec notification et réponse depuis la messagerie.
+- [ ] Publier le service de contact Lovable puis mettre à jour /family sur le VPS (actions de Gemini).
+- [ ] Vérifier le formulaire sur le VPS après ces deux mises en ligne (attend Gemini).
