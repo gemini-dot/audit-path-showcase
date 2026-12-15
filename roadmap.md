@@ -14,4 +14,5 @@
 - [ ] Mettre en ligne le CV de Roshni sur le VPS (à faire par l'utilisateur : `bash deploy/roshni-vps.sh`).
 - [x] Refaire le portrait de famille avec les vrais visages et créer le portail /family (raccourci messagerie).
 - [ ] Mettre en ligne le portail familial sur le VPS (à faire par l'utilisateur : `bash deploy/family-vps.sh`).
-- [ ] Page 404 : attendre le choix de Gemini (neutre ou basée sur le portail familial).
+- [x] Créer la page 404 neutre et les redirections /cv/gemini et /cv/roshni.
+- [ ] Mettre en ligne la page 404 sur le VPS (à faire par l'utilisateur : `bash deploy/404-vps.sh`).

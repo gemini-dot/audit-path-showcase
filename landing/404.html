@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable — chinasamy.com</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<!-- Page d'erreur neutre, servie pour toute adresse inexistante du domaine.
+     Elle ne doit contenir aucun lien vers les CV ni vers l'espace familial,
+     et aucun fichier externe en chemin relatif (elle s'affiche à n'importe quelle profondeur d'adresse). -->
+<style>
+:root{--bg:#0d0b0a;--fg:#f3ede4;--muted:#a89d8f;--gold:#c9a96a;--line:rgba(201,169,106,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(ellipse at 50% 38%,#1c1714 0%,var(--bg) 62%)}
+.page{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 7vw;overflow:hidden}
+.page::before{content:"";position:absolute;inset:1.4rem;border:1px solid rgba(201,169,106,.16);pointer-events:none}
+header,footer{position:absolute;left:0;right:0;font-size:.7rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+header{top:3rem}
+footer{bottom:3rem}
+.content{position:relative;animation:rise 1.2s .15s ease both}
+.code{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(6rem,22vw,13rem);line-height:.9;color:transparent;-webkit-text-stroke:1px var(--line);letter-spacing:.04em}
+.eyebrow{display:block;margin-top:1.6rem;font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.05;margin:1rem 0 0}
+h1 em{font-style:italic;color:var(--gold)}
+.rule{width:64px;height:1px;background:var(--gold);margin:2rem auto}
+p{color:var(--muted);font-weight:300;line-height:1.8;max-width:26rem;margin:0 auto}
+a.btn{display:inline-block;margin-top:2.6rem;color:var(--fg);text-decoration:none;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;padding:1rem 1.8rem;border:1px solid var(--line);transition:.35s}
+a.btn:hover,a.btn:focus-visible{background:var(--gold);color:var(--bg);border-color:var(--gold);outline:none}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@media (max-width:760px){.page::before{inset:.8rem}header{top:2.2rem}footer{bottom:2.2rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+ <header>chinasamy.com</header>
+ <div class="content">
+  <div class="code" aria-hidden="true">404</div>
+  <span class="eyebrow">Erreur 404</span>
+  <h1>Page <em>introuvable</em></h1>
+  <div class="rule"></div>
+  <p>L'adresse demandée n'existe pas ou a été déplacée.</p>
+  <a class="btn" href="/">Retourner à l'accueil</a>
+ </div>
+ <footer>© 2026</footer>
+</main>
+</body>
+</html>
