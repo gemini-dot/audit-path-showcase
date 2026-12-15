@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Famille Chinasamy</title>
+<meta name="description" content="L'espace de la famille Chinasamy.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b0a;--fg:#f3ede4;--muted:#a89d8f;--gold:#c9a96a;--line:rgba(201,169,106,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:6rem 0}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 5%;animation:zoom 14s ease-out forwards}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,10,.96) 0%,rgba(13,11,10,.78) 30%,rgba(13,11,10,0) 58%),linear-gradient(0deg,rgba(13,11,10,.9) 0%,transparent 30%)}
+.content{position:relative;z-index:1;padding:0 7vw;width:min(100%,40rem);animation:rise 1.4s .3s ease both}
+.eyebrow{font-size:.72rem;letter-spacing:.42em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:"Cormorant Garamond",serif;font-weight:300;font-size:clamp(2.8rem,6.2vw,5.4rem);line-height:.98;margin:1.4rem 0}
+h1 em{font-style:italic;color:var(--gold)}
+.rule{width:64px;height:1px;background:var(--gold);margin:2rem 0}
+p.lead{color:var(--muted);font-weight:300;line-height:1.8;max-width:26rem}
+h2{font-size:.7rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin:2.6rem 0 1rem}
+.links{list-style:none;display:grid;gap:.8rem;max-width:24rem}
+.links a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1.1rem;padding:1.05rem 1.3rem;border:1px solid var(--line);background:rgba(13,11,10,.55);color:var(--fg);text-decoration:none;transition:background .35s,border-color .35s,color .35s}
+.links svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.4;transition:stroke .35s}
+.links strong{display:block;font-weight:400;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase}
+.links small{display:block;margin-top:.3rem;font-size:.78rem;color:var(--muted);transition:color .35s;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.links .go{color:var(--gold);transition:transform .35s,color .35s}
+.links a:hover,.links a:focus-visible{background:var(--gold);border-color:var(--gold);color:var(--bg);outline:none}
+.links a:hover svg,.links a:focus-visible svg{stroke:var(--bg)}
+.links a:hover small,.links a:hover .go,.links a:focus-visible small,.links a:focus-visible .go{color:var(--bg)}
+.links a:hover .go{transform:translateX(4px)}
+footer{position:absolute;z-index:1;bottom:1.6rem;left:7vw;right:7vw;display:flex;justify-content:space-between;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted)}
+@keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media (max-width:760px){
+ .hero{align-items:flex-start;padding:47svh 0 5.5rem}
+ .hero>img{height:52svh;object-position:70% 0}
+ .hero::after{background:linear-gradient(180deg,rgba(13,11,10,0) 0,rgba(13,11,10,0) 30svh,rgba(13,11,10,.7) 43svh,rgba(13,11,10,1) 52svh)}
+ footer{flex-direction:column;gap:.4rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main class="hero">
+ <img src="famille-chinasamy.jpg" alt="Portrait de Gemini, Roshni et Hayden Chinasamy" width="2400" height="1600" fetchpriority="high">
+ <div class="content">
+  <span class="eyebrow">Famille Chinasamy</span>
+  <h1>Gemini, Roshni <em>&amp;</em> Hayden</h1>
+  <div class="rule"></div>
+  <p class="lead">Notre espace en famille : nos raccourcis du quotidien, réunis au même endroit.</p>
+  <h2>Raccourcis</h2>
+  <ul class="links">
+   <li><a href="http://mail.chinasamy.com/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+    <span><strong>Messagerie</strong><small>mail.chinasamy.com</small></span>
+    <span class="go" aria-hidden="true">→</span>
+   </a></li>
+   <!-- Nouveau raccourci : copier le bloc <li>…</li> ci-dessus, puis changer l'adresse, l'icône et les deux textes. -->
+  </ul>
+ </div>
+ <footer><span>chinasamy.com / family</span><span>© 2026</span></footer>
+</main>
+</body>
+</html>
