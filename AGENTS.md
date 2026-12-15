@@ -23,3 +23,5 @@
 - VPS rollout steps live in `deploy/*.sh` scripts run from the repo, not in commands pasted into a terminal: pasted multi-line blocks were truncated in the owner's terminal.
 - Static pages served from the VPS web root (`/var/www/chinasamy`) live under `landing/` as self-contained HTML with relative asset paths, one folder per URL directory (`landing/family/` → `/family`), each with its own `deploy/*.sh` that copies only its folder, so one page can ship without touching the others.
 - The domain-wide error page is `landing/404.html`: neutral, fully inline, absolute links only and no link to any CV or to `/family`, because Nginx serves it at any URL depth to any visitor; reversed-path redirects (`/cv/<person>` → `/<person>/cv/`) live in the Nginx block added by `deploy/404-vps.sh`.
+- App emails use the managed server-only template helper and fixed family-recipient registrations; keep /lovable/ callbacks outside app redirects and CSRF checks because their handlers authenticate independently.
+- Load unprefixed environment variables only into process.env, and pin/alias entities v4 for React Email SSR compatibility without exposing server secrets to client defines.

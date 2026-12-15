@@ -16,3 +16,6 @@
 - [ ] Mettre en ligne le portail familial sur le VPS (à faire par l'utilisateur : `bash deploy/family-vps.sh`).
 - [x] Créer la page 404 neutre et les redirections /cv/gemini et /cv/roshni.
 - [ ] Mettre en ligne la page 404 sur le VPS (à faire par l'utilisateur : `bash deploy/404-vps.sh`).
+- [x] Préparer l’envoi d’e-mails depuis notify.chinasamy.com et les aperçus des notifications familiales.
+- [ ] Vérifier un envoi réel après validation DNS du domaine (en attente de vérification).
+- [ ] Relier le formulaire familial aux tickets et aux notifications avec réponse depuis la messagerie (formulaire non encore intégré).
